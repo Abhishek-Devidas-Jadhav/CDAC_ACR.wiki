@@ -22,7 +22,6 @@ Here are steps to install this project
 	```bash
 	source /home/a/venv/bin/activate
 	```
-	- For more info on python-venv visit: 
-	https://docs.python.org/3/library/venv.html
+	- For more info on python-venv visit: [https://docs.python.org/3/library/venv.html](https://docs.python.org/3/library/venv.html)
 ## Disable screen saver, auto locking and other power saving optimisations
 Disable all screen saver and power saving optimisations at least on client where data is being recorded.
