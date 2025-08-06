@@ -3,6 +3,7 @@ Here are steps to install this project
 # Introduction
 # Prerequisite
 - OS: Debian based
+- RAM: 16GB
 ## Install (for all)
 1. python-full
 	```bash
