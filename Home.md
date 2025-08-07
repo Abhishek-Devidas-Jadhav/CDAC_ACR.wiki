@@ -78,5 +78,3 @@ Here are steps to install this project
 			- <network_name> is network name
 			- <vm_mac_address> is mac address of virtual machine
 			- <vm_ip> is static ip address of virtual machine
-
-- test
