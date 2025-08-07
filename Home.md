@@ -2,8 +2,10 @@ Welcome to the CDAC_ACR wiki!
 Here are steps to install this project
 # Introduction
 # Prerequisite
-- OS: Debian based
-- RAM: 16GB
+- OS: Debian based Linux distribution
+- RAM (minimum): 
+	- 16 GB (for server)
+	- 8 GB (for client and backup_server) 
 ## Install (for all)
 1. python-full
 	```bash
@@ -34,5 +36,45 @@ Here are steps to install this project
 	```bash
 	apt install gnome-screenshot
 	```
-## Disable screen saver, auto locking and other power saving optimisations
-Disable all screen saver and power saving optimisations at least on client where data is being recorded.
+## Optional (for all)
+1. Use hypervisor instead of real machines for simulation.
+	- This project was done on KVM hypervisor, qemu emulator and Virt-Manager GUI
+	- To install:
+		```bash
+		apt install virt-manager qemu-system-x86 libvirt-daemon-system bridge-utils
+		```
+	- For more information visit:
+		- [https://virt-manager.org/](https://virt-manager.org/)
+		- [https://www.qemu.org/](https://www.qemu.org/) 
+2. Disable screen saver, auto locking and other power saving optimisations
+	- Disable all screen saver and power saving optimisations at least on client where data is being recorded.
+3. Assign static ip addresses to machines
+	- To ensure consistent connection between machine assign them static ip address.
+	- Example in this project we assigned static ip using virsh, a virtual machine management program. To assign static ip:
+		- To find virtual network name
+		```bash
+		virsh net-list
+		```
+		- To find DHCP range of ip that could be assigned to virtual network
+		```bash
+		virsh net-dumpxml <network_name> | grep 'range'
+		```
+		- To find mac address of virtual machine
+		```bash
+		virsh dumpxml <vm-name> | grep 'mac'
+		```
+		- To edit virtual network
+		```bash
+		virsh net-edit <network_name>
+		```
+		- To assign static ip, append following below `<range>` section in `<dhcp>` section
+		```bash
+		<host mac='<vm_mac_address>' name='<vm_name>' ip='<vm_ip>'/>
+		```
+		- Restart the system. 
+		- Here:
+			- <network_name> is virtual network name
+			- <vm_name> is virtual machine name
+			- <network_name> is network name
+			- <vm_mac_address> is mac address of virtual machine
+			- <vm_ip> is static ip address of virtual machine
