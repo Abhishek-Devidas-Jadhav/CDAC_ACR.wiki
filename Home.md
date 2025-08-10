@@ -6,7 +6,7 @@ Here are steps to install this project
 - RAM (minimum): 
 	- 16 GB (for server)
 	- 8 GB (for client and backup_server) 
-## Install (for all)
+## For all
 1. python-full
 	```bash
 	apt install python3-full
@@ -27,16 +27,7 @@ Here are steps to install this project
 	source /home/a/venv/bin/activate
 	```
 	- For more info on python-venv visit: [https://docs.python.org/3/library/venv.html](https://docs.python.org/3/library/venv.html)
-## Install for client
-1. Python modules
-	```bash
-	pip install pyautogui pillow
-	```
-2. Install apt packges
-	```bash
-	apt install gnome-screenshot
-	```
-## Optional (for all)
+## For all (Optional)
 1. Use hypervisor instead of real machines for simulation.
 	- This project was done on KVM hypervisor, qemu emulator and Virt-Manager GUI
 	- To install:
@@ -57,24 +48,52 @@ Here are steps to install this project
 		```
 		- To find DHCP range of ip that could be assigned to virtual network
 		```bash
-		virsh net-dumpxml <network_name> | grep 'range'
+		virsh net-dumpxml <virtual_network_name> | grep 'range'
 		```
 		- To find mac address of virtual machine
 		```bash
-		virsh dumpxml <vm-name> | grep 'mac'
+		virsh dumpxml <vm_name> | grep 'mac'
 		```
 		- To edit virtual network
 		```bash
-		virsh net-edit <network_name>
+		virsh net-edit <virtual_network_name>
 		```
 		- To assign static ip, append following below `<range>` section in `<dhcp>` section
 		```bash
-		<host mac='<vm_mac_address>' name='<vm_name>' ip='<vm_ip>'/>
+		<host mac='<vm_mac_address>' name='<vm_name>' ip='<static_vm_ip>'/>
 		```
 		- Restart the system. 
-		- Here:
-			- <network_name> is virtual network name
-			- <vm_name> is virtual machine name
-			- <network_name> is network name
-			- <vm_mac_address> is mac address of virtual machine
-			- <vm_ip> is static ip address of virtual machine
+
+4. Configuring DNS Resolution
+	- Edit host
+	```bash
+	nano /etc/hosts
+	```
+	- Append at end of file `/etc/hosts`
+	```bash
+	<ip_address> <host_name>
+	```
+	>Note: <host_name> is logical DNS hostname
+5. Set password less ssh login
+	- Install openssh
+		```bash
+		apt install openssh-server
+		``` 
+	- Create keys for use by SSH protocol
+	```bash
+	ssh-keygen -t rsa -P <ssh_password>
+	```
+	- public key to your server
+	```bash
+	ssh-copy-id <remote_username>@<server_ip_address>
+	```
+
+## For client
+1. Python modules
+	```bash
+	pip install pyautogui pillow
+	```
+2. Install apt packges
+	```bash
+	apt install gnome-screenshot
+	```
